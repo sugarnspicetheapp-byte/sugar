@@ -1,0 +1,158 @@
+// Prisma schema for Sugar dating app
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// User authentication and basic info (synced with Clerk)
+model User {
+  id        String   @id @default(cuid())
+  clerkId   String   @unique
+  email     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  profile        Profile?
+  sentLikes      Like[]  @relation("LikesSent")
+  receivedLikes  Like[]  @relation("LikesReceived")
+  matchesAsUser1 Match[] @relation("MatchUser1")
+  matchesAsUser2 Match[] @relation("MatchUser2")
+
+  @@index([clerkId])
+  @@index([email])
+}
+
+// Detailed user profile
+model Profile {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Basic info
+  displayName String
+  dateOfBirth DateTime
+  gender      Gender
+  role        UserRole // SEEKING or PROVIDING
+
+  // Profile content
+  bio        String?
+  occupation String?
+  education  String?
+  height     Int? // in cm
+
+  // Location
+  city      String
+  state     String
+  country   String @default("US")
+  latitude  Float?
+  longitude Float?
+
+  // Photos (JSON array of URLs)
+  photos       String  @default("[]") // JSON string
+  primaryPhoto String? // Main profile photo
+
+  // Preferences & lifestyle
+  relationshipType String  @default("[]") // JSON array of RelationType
+  lifestyle        String  @default("[]") // JSON array ["Travel", "Fine Dining", "Shopping", etc.]
+  interests        String  @default("[]") // JSON array
+
+  // Sugar-specific
+  budgetRange  BudgetRange? // For PROVIDING users
+  expectations String?
+
+  // Search preferences
+  preferredGender       String  @default("[]") // JSON array of Gender
+  preferredAgeMin       Int?
+  preferredAgeMax       Int?
+  preferredDistance     Int? // in km
+  preferredRelationType String  @default("[]") // JSON array of RelationType
+
+  // Privacy & visibility
+  isActive   Boolean  @default(true)
+  isVisible  Boolean  @default(true)
+  lastActive DateTime @default(now())
+
+  // Verification status (future)
+  isVerified Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([role])
+  @@index([isActive, isVisible])
+  @@index([city, state])
+}
+
+// Like/Pass system
+model Like {
+  id String @id @default(cuid())
+
+  fromUserId String
+  fromUser   User   @relation("LikesSent", fields: [fromUserId], references: [id], onDelete: Cascade)
+
+  toUserId String
+  toUser   User   @relation("LikesReceived", fields: [toUserId], references: [id], onDelete: Cascade)
+
+  isLike    Boolean // true = like, false = pass
+  createdAt DateTime @default(now())
+
+  @@unique([fromUserId, toUserId])
+  @@index([fromUserId])
+  @@index([toUserId])
+  @@index([createdAt])
+}
+
+// Mutual matches
+model Match {
+  id String @id @default(cuid())
+
+  user1Id String
+  user1   User   @relation("MatchUser1", fields: [user1Id], references: [id], onDelete: Cascade)
+
+  user2Id String
+  user2   User   @relation("MatchUser2", fields: [user2Id], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  // Future: add chatRoomId when implementing chat
+
+  @@unique([user1Id, user2Id])
+  @@index([user1Id])
+  @@index([user2Id])
+  @@index([createdAt])
+}
+
+// Enums
+enum Gender {
+  MALE
+  FEMALE
+  NON_BINARY
+  OTHER
+}
+
+enum UserRole {
+  SEEKING // Looking for sugar daddy/mama
+  PROVIDING // Willing to be sugar daddy/mama
+}
+
+enum RelationType {
+  SHORT_TERM
+  LONG_TERM
+  CASUAL
+  EXCLUSIVE
+  OPEN
+}
+
+enum BudgetRange {
+  MINIMAL // < $1k/month
+  MODERATE // $1k-$3k/month
+  GENEROUS // $3k-$5k/month
+  LUXURY // $5k-$10k/month
+  ULTRA_LUXURY // > $10k/month
+}
