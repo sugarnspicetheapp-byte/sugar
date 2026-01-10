@@ -1,15 +1,59 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import Logo from '@/components/shared/Logo';
-import { Heart, Shield, Sparkles, Users, TrendingUp, Clock, CheckCircle, Star, MessageCircle, Instagram, Twitter, Linkedin, Moon, Sun } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Heart, Shield, Sparkles, Users, TrendingUp, Clock, CheckCircle, Star, MessageCircle, Instagram, Twitter, Linkedin, Moon, Sun, Menu, X, Lock, BadgeCheck } from 'lucide-react';
 import { useTheme } from './theme-provider';
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const faqItems = useMemo(
+    () => [
+      {
+        q: 'Is Sugar private and discreet?',
+        a: 'Yes. You control visibility and connections, and we keep the experience privacy-first by design.',
+      },
+      {
+        q: 'How does profile verification work?',
+        a: 'We use verification checks to reduce fake profiles and improve trust across the community.',
+      },
+      {
+        q: 'Can I use Sugar for serious relationships?',
+        a: 'Absolutely. Sugar supports a range of relationship goals—from casual to long-term—based on mutual honesty and alignment.',
+      },
+      {
+        q: 'Is messaging safe?',
+        a: 'We prioritize secure communication and provide reporting/blocking tools to keep conversations respectful.',
+      },
+      {
+        q: 'How do I get started?',
+        a: 'Create an account, set your preferences, and start matching with verified profiles in minutes.',
+      },
+    ],
+    []
+  );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 transition-colors duration-300">
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 transition-colors duration-300">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:top-4 focus:left-4 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-gray-900 focus:shadow-lg dark:focus:bg-gray-900 dark:focus:text-gray-100"
+      >
+        Skip to content
+      </a>
+
+      {/* Decorative background */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
+        <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-pink-400/25 blur-3xl dark:bg-pink-500/15" />
+        <div className="absolute top-24 -right-28 h-80 w-80 rounded-full bg-rose-400/20 blur-3xl dark:bg-rose-500/10" />
+        <div className="absolute bottom-0 left-1/3 h-96 w-96 -translate-x-1/2 rounded-full bg-orange-300/20 blur-3xl dark:bg-orange-400/10" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(236,72,153,0.10)_1px,transparent_0)] [background-size:22px_22px] opacity-40 dark:opacity-25" />
+      </div>
+
       {/* Navigation */}
       <motion.nav
         initial={{ y: -100 }}
@@ -21,13 +65,16 @@ export default function Home() {
             <motion.div
               whileHover={{ scale: 1.05 }}
             >
-              <Logo size="md" />
+              <Link href="/" aria-label="Sugar home">
+                <Logo size="md" />
+              </Link>
             </motion.div>
 
             <div className="hidden md:flex items-center gap-6 lg:gap-8">
               <a href="#features" className="text-sm lg:text-base text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors font-medium">Features</a>
               <a href="#how-it-works" className="text-sm lg:text-base text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors font-medium">How It Works</a>
               <a href="#testimonials" className="text-sm lg:text-base text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors font-medium">Testimonials</a>
+              <a href="#faq" className="text-sm lg:text-base text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors font-medium">FAQ</a>
             </div>
 
             <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
@@ -37,103 +84,282 @@ export default function Home() {
                 whileTap={{ scale: 0.9 }}
                 className="p-1.5 sm:p-2 rounded-full bg-pink-100 dark:bg-gray-700 text-pink-600 dark:text-pink-400 hover:bg-pink-200 dark:hover:bg-gray-600 transition-colors"
                 aria-label="Toggle theme"
+                aria-pressed={theme === 'dark'}
+                type="button"
               >
                 {theme === 'light' ? <Moon className="w-4 h-4 sm:w-5 sm:h-5" /> : <Sun className="w-4 h-4 sm:w-5 sm:h-5" />}
               </motion.button>
-              <a href="/login" className="hidden sm:inline-block px-4 md:px-6 py-1.5 md:py-2 text-sm md:text-base text-pink-600 dark:text-pink-400 font-semibold hover:text-pink-700 dark:hover:text-pink-300 transition-colors">
+              <Link href="/login" className="hidden sm:inline-block px-4 md:px-6 py-1.5 md:py-2 text-sm md:text-base text-pink-600 dark:text-pink-400 font-semibold hover:text-pink-700 dark:hover:text-pink-300 transition-colors">
                 Sign In
-              </a>
-              <a href="/login">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-4 sm:px-5 md:px-6 py-1.5 sm:py-2 text-sm md:text-base bg-gradient-to-r from-pink-600 to-rose-600 dark:from-pink-500 dark:to-rose-500 text-white rounded-full font-semibold hover:shadow-lg transition-shadow"
+              </Link>
+
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Link
+                  href="/login"
+                  className="inline-flex items-center justify-center px-4 sm:px-5 md:px-6 py-1.5 sm:py-2 text-sm md:text-base bg-gradient-to-r from-pink-600 to-rose-600 dark:from-pink-500 dark:to-rose-500 text-white rounded-full font-semibold hover:shadow-lg transition-shadow"
                 >
                   Join Now
-                </motion.button>
-              </a>
+                </Link>
+              </motion.div>
+
+              <motion.button
+                onClick={() => setMobileOpen((v) => !v)}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="md:hidden p-2 rounded-full bg-white/60 dark:bg-gray-800/60 border border-rose-200/60 dark:border-gray-700 text-gray-800 dark:text-gray-200"
+                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={mobileOpen}
+                type="button"
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </motion.button>
             </div>
           </div>
+
+          {/* Mobile menu */}
+          <motion.div
+            initial={false}
+            animate={mobileOpen ? 'open' : 'closed'}
+            variants={{
+              open: { height: 'auto', opacity: 1 },
+              closed: { height: 0, opacity: 0 },
+            }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden overflow-hidden"
+          >
+            <div className="pt-4 pb-2 flex flex-col gap-2">
+              {[
+                { href: '#features', label: 'Features' },
+                { href: '#how-it-works', label: 'How It Works' },
+                { href: '#testimonials', label: 'Testimonials' },
+                { href: '#faq', label: 'FAQ' },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-xl px-3 py-2 text-sm font-semibold text-gray-800 dark:text-gray-200 hover:bg-pink-100/70 dark:hover:bg-gray-800 transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <div className="flex gap-2 pt-2">
+                <Link
+                  href="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex-1 rounded-xl border border-rose-200/60 dark:border-gray-700 px-3 py-2 text-center text-sm font-semibold text-gray-800 dark:text-gray-200 hover:bg-white/60 dark:hover:bg-gray-800/60 transition-colors"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex-1 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 text-white px-3 py-2 text-center text-sm font-semibold shadow-sm"
+                >
+                  Join Now
+                </Link>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </motion.nav>
 
       {/* Hero Section */}
-      <section className="container mx-auto px-4 py-10 sm:py-16 md:py-20">
-        <div className="max-w-4xl mx-auto text-center">
+      <main id="main">
+        <section className="container mx-auto px-4 pt-10 pb-10 sm:pt-16 sm:pb-14 md:pt-20 md:pb-16">
+          <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <motion.div
-              className="flex justify-center mb-6"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="scale-[2.5] sm:scale-[3] md:scale-[3.5]">
-                <Logo size="lg" />
-              </div>
-            </motion.div>
-            <motion.p
-              className="text-xl sm:text-2xl md:text-3xl text-gray-800 dark:text-gray-200 mb-3 sm:mb-4 font-semibold px-4 mt-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-            >
-              Modern Dating for Generous Relationships
-            </motion.p>
-            <motion.p
-              className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed px-4"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3 }}
-            >
-              Connect with people who value honesty, generosity, and mutually beneficial relationships.
-              A platform where ambition meets opportunity.
-            </motion.p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
+              <div className="text-center md:text-left">
+                <motion.div
+                  className="flex justify-center md:justify-start mb-6"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <div className="scale-[2.25] sm:scale-[2.5] md:scale-[2.75]">
+                    <Logo size="lg" />
+                  </div>
+                </motion.div>
 
-            <motion.div
-              className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-12 sm:mb-16 px-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-            >
-              <motion.button
-                whileHover={{ scale: 1.05, boxShadow: "0 10px 40px rgba(236, 72, 153, 0.3)" }}
-                whileTap={{ scale: 0.95 }}
-                className="px-6 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-full font-semibold text-base sm:text-lg shadow-lg hover:shadow-xl transition-all flex items-center gap-2 justify-center"
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-5">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/70 dark:bg-gray-900/70 border border-rose-200/60 dark:border-gray-700 px-3 py-1 text-xs font-semibold text-gray-800 dark:text-gray-200">
+                    <BadgeCheck className="w-4 h-4 text-pink-600 dark:text-pink-400" />
+                    Verified profiles
+                  </span>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/70 dark:bg-gray-900/70 border border-rose-200/60 dark:border-gray-700 px-3 py-1 text-xs font-semibold text-gray-800 dark:text-gray-200">
+                    <Lock className="w-4 h-4 text-pink-600 dark:text-pink-400" />
+                    Privacy-first
+                  </span>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/70 dark:bg-gray-900/70 border border-rose-200/60 dark:border-gray-700 px-3 py-1 text-xs font-semibold text-gray-800 dark:text-gray-200">
+                    <Sparkles className="w-4 h-4 text-pink-600 dark:text-pink-400" />
+                    Intentional matching
+                  </span>
+                </div>
+
+                <motion.h1
+                  className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100 leading-[1.05]"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.15 }}
+                >
+                  Modern dating for
+                  <span className="block bg-gradient-to-r from-pink-600 to-rose-600 dark:from-pink-400 dark:to-rose-400 bg-clip-text text-transparent">
+                    generous relationships
+                  </span>
+                </motion.h1>
+
+                <motion.p
+                  className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 mt-5 max-w-xl mx-auto md:mx-0 leading-relaxed"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.25 }}
+                >
+                  Connect with people who value honesty, generosity, and alignment. A platform where ambition meets opportunity—built for discretion and quality.
+                </motion.p>
+
+                <motion.div
+                  className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start mt-8"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35 }}
+                >
+                  <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                    <Link
+                      href="/login"
+                      className="px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-full font-semibold text-base sm:text-lg shadow-lg hover:shadow-xl transition-all inline-flex items-center gap-2 justify-center w-full sm:w-auto"
+                    >
+                      <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
+                      <span>Get started free</span>
+                    </Link>
+                  </motion.div>
+
+                  <motion.a
+                    href="#features"
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    className="px-6 sm:px-8 py-3.5 sm:py-4 border-2 border-pink-600 text-pink-700 dark:text-pink-400 rounded-full font-semibold text-base sm:text-lg transition-all inline-flex items-center gap-2 justify-center bg-white/50 dark:bg-transparent"
+                  >
+                    <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <span>See what’s inside</span>
+                  </motion.a>
+                </motion.div>
+
+                <motion.div
+                  className="mt-7 flex items-center justify-center md:justify-start gap-4 text-xs sm:text-sm text-gray-600 dark:text-gray-400"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.45 }}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Shield className="w-4 h-4 text-pink-600 dark:text-pink-400" />
+                    Safety tools
+                  </span>
+                  <span className="h-4 w-px bg-rose-200/80 dark:bg-gray-700" />
+                  <span className="inline-flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-pink-600 dark:text-pink-400" />
+                    24/7 support
+                  </span>
+                  <span className="h-4 w-px bg-rose-200/80 dark:bg-gray-700" />
+                  <span className="inline-flex items-center gap-2">
+                    <Heart className="w-4 h-4 text-pink-600 dark:text-pink-400 fill-pink-600/20 dark:fill-pink-400/20" />
+                    Quality community
+                  </span>
+                </motion.div>
+              </div>
+
+              {/* Right-side preview */}
+              <motion.div
+                className="relative"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
               >
-                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
-                <span>Get Started Free</span>
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.05, backgroundColor: "rgba(236, 72, 153, 0.1)" }}
-                whileTap={{ scale: 0.95 }}
-                className="px-6 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 border-2 border-pink-600 text-pink-600 rounded-full font-semibold text-base sm:text-lg transition-all flex items-center gap-2 justify-center"
-              >
-                <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
-                <span>Learn More</span>
-              </motion.button>
-            </motion.div>
+                <div className="relative rounded-3xl border border-rose-200/60 dark:border-gray-700 bg-white/60 dark:bg-gray-900/60 backdrop-blur-xl shadow-xl overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-pink-500/15 via-rose-400/10 to-orange-300/10" />
+                  <div className="relative p-5 sm:p-6">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="h-10 w-10 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-600 flex items-center justify-center text-white font-bold">
+                          S
+                        </div>
+                        <div>
+                          <div className="text-sm font-semibold text-gray-900 dark:text-gray-100">Your matches</div>
+                          <div className="text-xs text-gray-600 dark:text-gray-400">Curated daily</div>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-white/70 dark:bg-gray-950/70 border border-rose-200/60 dark:border-gray-700 px-2.5 py-1 text-[11px] font-semibold text-gray-800 dark:text-gray-200">
+                        <BadgeCheck className="w-4 h-4 text-pink-600 dark:text-pink-400" />
+                        Verified
+                      </span>
+                    </div>
+
+                    <div className="mt-5 grid grid-cols-2 gap-3">
+                      {[
+                        { name: 'Ava', meta: 'Entrepreneur • 2 mi', accent: 'from-pink-500 to-rose-500' },
+                        { name: 'Noah', meta: 'Investor • 5 mi', accent: 'from-rose-500 to-pink-600' },
+                        { name: 'Mia', meta: 'Creator • 3 mi', accent: 'from-pink-600 to-rose-600' },
+                        { name: 'Liam', meta: 'Founder • 7 mi', accent: 'from-rose-600 to-pink-700' },
+                      ].map((p) => (
+                        <div key={p.name} className="group rounded-2xl border border-rose-200/60 dark:border-gray-700 bg-white/70 dark:bg-gray-950/50 p-3 hover:shadow-md transition-shadow">
+                          <div className={`h-16 rounded-xl bg-gradient-to-br ${p.accent} opacity-80`} />
+                          <div className="mt-2">
+                            <div className="flex items-center justify-between">
+                              <div className="text-sm font-semibold text-gray-900 dark:text-gray-100">{p.name}</div>
+                              <Heart className="w-4 h-4 text-pink-600 dark:text-pink-400 group-hover:fill-pink-600/20 dark:group-hover:fill-pink-400/20" />
+                            </div>
+                            <div className="text-xs text-gray-600 dark:text-gray-400">{p.meta}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-4 rounded-2xl border border-rose-200/60 dark:border-gray-700 bg-white/70 dark:bg-gray-950/50 p-4">
+                      <div className="flex items-start gap-3">
+                        <div className="h-9 w-9 rounded-full bg-gradient-to-r from-pink-600 to-rose-600 text-white flex items-center justify-center font-bold">
+                          A
+                        </div>
+                        <div className="flex-1">
+                          <div className="text-xs font-semibold text-gray-900 dark:text-gray-100">Ava</div>
+                          <div className="mt-1 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                            “I like intentional connections. What are you looking for right now?”
+                          </div>
+                        </div>
+                      </div>
+                      <div className="mt-3 flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
+                        <Shield className="w-4 h-4 text-pink-600 dark:text-pink-400" />
+                        Discretion-focused conversation tools
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="absolute -bottom-6 -right-6 h-28 w-28 rounded-full bg-pink-500/20 blur-2xl dark:bg-pink-500/10" />
+                <div className="absolute -top-6 -left-6 h-28 w-28 rounded-full bg-rose-500/20 blur-2xl dark:bg-rose-500/10" />
+              </motion.div>
+            </div>
           </motion.div>
 
           {/* Stats Section */}
           <motion.div
-            className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mb-12 sm:mb-16 max-w-3xl mx-auto px-4"
+            className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mt-10 sm:mt-14"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
+            transition={{ delay: 0.55 }}
           >
             {[
-              { number: '100K+', label: 'Active Members' },
-              { number: '50K+', label: 'Matches Made' },
-              { number: '4.9/5', label: 'User Rating' }
+              { number: '100K+', label: 'Active members' },
+              { number: '50K+', label: 'Matches made' },
+              { number: '4.9/5', label: 'Average rating' }
             ].map((stat, index) => (
               <motion.div
                 key={index}
-                className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm rounded-2xl p-4 sm:p-6 border border-pink-100 dark:border-gray-700"
-                whileHover={{ y: -5, boxShadow: "0 10px 30px rgba(236, 72, 153, 0.2)" }}
+                className="bg-white/60 dark:bg-gray-900/60 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-pink-100/80 dark:border-gray-700"
+                whileHover={{ y: -4, boxShadow: "0 14px 34px rgba(236, 72, 153, 0.18)" }}
               >
                 <div className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-pink-600 to-rose-600 dark:from-pink-400 dark:to-rose-400 bg-clip-text text-transparent">
                   {stat.number}
@@ -358,6 +584,44 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section id="faq" className="py-12 sm:py-16 md:py-20 bg-white dark:bg-gray-800 transition-colors duration-300">
+        <div className="container mx-auto px-4">
+          <motion.div
+            className="text-center mb-8 sm:mb-12 md:mb-16"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-3 sm:mb-4 px-4">FAQ</h2>
+            <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto px-4">
+              Quick answers before you jump in
+            </p>
+          </motion.div>
+
+          <div className="max-w-3xl mx-auto space-y-3">
+            {faqItems.map((item) => (
+              <details
+                key={item.q}
+                className="group rounded-2xl border border-rose-200/70 dark:border-gray-700 bg-gradient-to-br from-white to-pink-50/40 dark:from-gray-800 dark:to-gray-900/40 p-5 sm:p-6 shadow-sm"
+              >
+                <summary className="list-none cursor-pointer flex items-start justify-between gap-4">
+                  <div className="text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100">
+                    {item.q}
+                  </div>
+                  <span className="mt-0.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-pink-100 dark:bg-gray-700 text-pink-700 dark:text-pink-300 transition-transform group-open:rotate-45">
+                    <PlusIcon />
+                  </span>
+                </summary>
+                <div className="mt-3 text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                  {item.a}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-12 sm:py-16 md:py-20 bg-gradient-to-r from-pink-600 to-rose-600 dark:from-pink-700 dark:to-rose-700">
         <div className="container mx-auto px-4 text-center">
@@ -370,14 +634,19 @@ export default function Home() {
             <p className="text-base sm:text-lg md:text-xl text-pink-100 dark:text-pink-200 mb-6 sm:mb-8 max-w-2xl mx-auto px-4">
               Join thousands of successful members who have found meaningful connections
             </p>
-            <motion.button
+            <motion.div
               whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(0, 0, 0, 0.3)" }}
               whileTap={{ scale: 0.95 }}
-              className="px-8 sm:px-10 md:px-12 py-4 sm:py-5 bg-white dark:bg-gray-100 text-pink-600 dark:text-pink-700 rounded-full font-bold text-base sm:text-lg shadow-2xl hover:shadow-3xl transition-all flex items-center gap-2 mx-auto"
+              className="inline-flex"
             >
-              <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6" />
-              <span>Start Your Journey Today</span>
-            </motion.button>
+              <Link
+                href="/login"
+                className="px-8 sm:px-10 md:px-12 py-4 sm:py-5 bg-white dark:bg-gray-100 text-pink-600 dark:text-pink-700 rounded-full font-bold text-base sm:text-lg shadow-2xl hover:shadow-3xl transition-all inline-flex items-center gap-2 mx-auto"
+              >
+                <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6" />
+                <span>Start your journey today</span>
+              </Link>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -387,11 +656,8 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 md:gap-12 mb-8 sm:mb-10 md:mb-12">
             <div>
-              <div className="flex items-center gap-3 mb-4">
-                <Heart className="w-8 h-8 text-pink-500 fill-pink-500 flex-shrink-0" />
-                <span className="text-2xl font-bold font-logo bg-gradient-to-r from-pink-400 to-rose-400 bg-clip-text text-transparent whitespace-nowrap">
-                  Sugar
-                </span>
+              <div className="mb-4">
+                <Logo size="md" />
               </div>
               <p className="text-sm sm:text-base text-gray-400 dark:text-gray-500 leading-relaxed">
                 Modern dating for generous relationships. Where ambition meets opportunity.
@@ -451,6 +717,21 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      </main>
     </div>
+  );
+}
+
+function PlusIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+      <path
+        d="M12 5v14M5 12h14"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
