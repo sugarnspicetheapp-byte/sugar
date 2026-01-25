@@ -141,7 +141,10 @@ export default function DiscoverPage() {
                 Matches
               </button>
               <button
-                onClick={() => router.push('/login')}
+                onClick={async () => {
+                  await fetch('/api/auth/logout', { method: 'POST' });
+                  router.push('/login');
+                }}
                 className="px-4 py-2 bg-white elevation-1 hover:elevation-2 text-gray-700 rounded-full transition-all duration-200 font-medium border border-gray-200 active:scale-95"
               >
                 Logout

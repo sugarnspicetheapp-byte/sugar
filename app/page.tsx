@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Logo from '@/components/shared/Logo';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Heart, Shield, Sparkles, Users, TrendingUp, Clock, CheckCircle, Star, MessageCircle, Instagram, Twitter, Linkedin, Moon, Sun, Menu, X, Lock, BadgeCheck } from 'lucide-react';
 import { useTheme } from './theme-provider';
 
@@ -36,6 +36,12 @@ export default function Home() {
     ],
     []
   );
+
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 transition-colors duration-300">
@@ -169,7 +175,7 @@ export default function Home() {
         <section className="container mx-auto px-4 pt-10 pb-10 sm:pt-16 sm:pb-14 md:pt-20 md:pb-16">
           <div className="max-w-6xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
@@ -177,7 +183,7 @@ export default function Home() {
               <div className="text-center md:text-left">
                 <motion.div
                   className="flex justify-center md:justify-start mb-6"
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 1, scale: 1 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5 }}
                 >
@@ -203,7 +209,7 @@ export default function Home() {
 
                 <motion.h1
                   className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100 leading-[1.05]"
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.15 }}
                 >
@@ -215,7 +221,7 @@ export default function Home() {
 
                 <motion.p
                   className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 mt-5 max-w-xl mx-auto md:mx-0 leading-relaxed"
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.25 }}
                 >
@@ -224,7 +230,7 @@ export default function Home() {
 
                 <motion.div
                   className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start mt-8"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 0 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.35 }}
                 >
@@ -251,7 +257,7 @@ export default function Home() {
 
                 <motion.div
                   className="mt-7 flex items-center justify-center md:justify-start gap-4 text-xs sm:text-sm text-gray-600 dark:text-gray-400"
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.45 }}
                 >
@@ -275,7 +281,7 @@ export default function Home() {
               {/* Right-side preview */}
               <motion.div
                 className="relative"
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
               >
@@ -347,7 +353,7 @@ export default function Home() {
           {/* Stats Section */}
           <motion.div
             className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mt-10 sm:mt-14"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.55 }}
           >

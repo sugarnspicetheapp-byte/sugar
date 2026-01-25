@@ -16,11 +16,21 @@ export default function LoginPage() {
     setError('');
 
     try {
-      const response = await fetch('/api/auth/mock-login', {
+      // First, try to log in
+      let response = await fetch('/api/auth/mock-login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       });
+
+      // If user doesn't exist, create a new account
+      if (response.status === 404) {
+        response = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+      }
 
       const data = await response.json();
 
@@ -29,8 +39,15 @@ export default function LoginPage() {
         return;
       }
 
-      // Redirect to discover page
-      router.push('/discover');
+      // Check if user has a profile
+      if (data.user.hasProfile) {
+        // Redirect to discover page
+        router.push('/discover');
+      } else {
+        // Redirect to profile creation (for now, just go to discover)
+        // TODO: Create an onboarding/profile creation page
+        router.push('/discover');
+      }
     } catch (err) {
       setError('Something went wrong');
     } finally {
@@ -53,11 +70,21 @@ export default function LoginPage() {
     setError('');
 
     try {
-      const response = await fetch('/api/auth/mock-login', {
+      // First, try to log in
+      let response = await fetch('/api/auth/mock-login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: userEmail }),
       });
+
+      // If user doesn't exist, create a new account
+      if (response.status === 404) {
+        response = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: userEmail }),
+        });
+      }
 
       const data = await response.json();
 
@@ -96,7 +123,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
-                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 focus:bg-white outline-none transition-all text-sm"
+                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 focus:bg-white outline-none transition-all text-sm text-gray-900 placeholder:text-gray-400"
                 required
               />
             </div>

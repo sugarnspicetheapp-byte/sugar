@@ -20,7 +20,8 @@ export async function GET(request: NextRequest) {
     });
 
     if (!currentUser || !currentUser.profile) {
-      return NextResponse.json({ error: 'Profile not found' }, { status: 404 });
+      // User exists but doesn't have a profile yet
+      return NextResponse.json({ profiles: [], message: 'Please create your profile first' });
     }
 
     const myProfile = transformProfileFromDb(currentUser.profile);
